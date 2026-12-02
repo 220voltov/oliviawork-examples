@@ -1,0 +1,5 @@
+a { color: #243028; }
+header a { color: inherit; text-decoration: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .8rem; }
+.cards article { background: #fff; border: 1px solid #d9d1c3; border-radius: 8px; padding: .8rem 1rem; }
+.cards h2 { margin-top: 0; }

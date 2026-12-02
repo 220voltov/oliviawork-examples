@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://220voltov.github.io/oliviawork-examples/sitemap.xml
