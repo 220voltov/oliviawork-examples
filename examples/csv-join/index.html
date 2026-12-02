@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Olivia CSV</title>
+  <link rel="stylesheet" href="../../pricesync-free/olivia.css">
+</head>
+<body>
+  <header><strong>Olivia</strong><span>CSV</span></header>
+  <main>
+    <h1>Два списка в одном</h1>
+    <p>Пустая строка не попадает в результат. Одинаковая строка остаётся один раз. Файлы остаются на этом компьютере. Python не нужен.</p>
+    <p><textarea id="one" rows="6"></textarea></p>
+    <p><textarea id="two" rows="6"></textarea></p>
+    <p><button id="sample" type="button">Показать пример</button> <button id="run" type="button">Сложить</button></p>
+    <pre id="out"></pre>
+    <p>Полная программа для командной строки: <a href="tool.py">tool.py</a>, лицензия <a href="LICENSE">MIT</a>.</p>
+  </main>
+  <script src="join.js"></script>
+  <script>
+    document.getElementById("sample").onclick = () => {
+      document.getElementById("one").value = "sku,name\nA-100,Бумага А4\n,пустая строка\n\nA-100,Бумага А4\nB-200,Ручка\n";
+      document.getElementById("two").value = "sku,name\nB-200,Ручка\nC-300,Степлер\n";
+    };
+    document.getElementById("run").onclick = () => {
+      const rows = OliviaJoin.join(document.getElementById("one").value, document.getElementById("two").value);
+      document.getElementById("out").textContent = rows.map((row) => row.join(",")).join("\n");
+    };
+  </script>
+</body>
+</html>

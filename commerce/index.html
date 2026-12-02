@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Olivia Commerce</title>
+  <link rel="stylesheet" href="../pricesync-free/olivia.css">
+</head>
+<body>
+  <header><strong>Olivia</strong><span>Commerce</span></header>
+  <main>
+    <h1>Закупка из нескольких прайсов</h1>
+    <p>Файлы остаются на этом компьютере. Для каждого артикула выбирается поставщик с меньшей ценой. Нулевой остаток в выборку не входит. Это не комплект отдельных утилит.</p>
+    <p><input id="files" type="file" accept=".csv,text/csv" multiple></p>
+    <p>
+      <button id="sample" type="button">Показать пример</button>
+      <button id="run" type="button">Собрать закупку</button>
+    </p>
+    <p id="status"></p>
+    <table id="out"></table>
+    <p>Связанные программы: <a href="../pricesync-free/index.html">бесплатный PriceSync на 50 строк</a>,
+      <a href="https://plati.market/itm/pricesync-pro/6474419">PriceSync Pro</a>,
+      <a href="https://plati.market/itm/catalogcheck/6474452">CatalogCheck</a>,
+      <a href="https://plati.market/itm/olivia-labels/6474548">Olivia Labels</a>.</p>
+  </main>
+  <script src="../pricesync-free/compare.js"></script>
+  <script src="commerce.js"></script>
+  <script>
+    const sample = {
+      "Север": "sku,name,price,stock\nA-100,Бумага,40,10\nB-200,Ручка,15,0\n",
+      "Юг": "sku,name,price,stock\nA-100,Бумага,36,4\nB-200,Ручка,12,3\n"
+    };
+    const picked = {};
+    document.getElementById("sample").onclick = () => {
+      Object.keys(sample).forEach((name) => { picked[name] = sample[name]; });
+      document.getElementById("status").textContent = "Пример: Север и Юг";
+    };
+    document.getElementById("files").onchange = async (event) => {
+      const files = Array.from(event.target.files || []);
+      for (const file of files) picked[file.name] = await file.text();
+      document.getElementById("status").textContent = "Файлов: " + Object.keys(picked).length;
+    };
+    document.getElementById("run").onclick = () => {
+      const history = JSON.parse(localStorage.getItem("olivia-commerce-prices") || "{}");
+      const suppliers = Object.keys(picked).map((name) => {
+        const matrix = ToolCore.parseCsv(picked[name]);
+        const columns = ToolCore.guessColumns(matrix[0] || []);
+        return { name, rows: ToolCore.indexTable(matrix, columns, 0).rows };
+      });
+      const offers = OliviaCommerce.bestOffers(suppliers, history);
+      const next = {};
+      const table = document.getElementById("out");
+      table.innerHTML = "<tr><th>Артикул</th><th>Название</th><th>Поставщик</th><th>Цена</th><th>Было</th></tr>";
+      offers.forEach((item) => {
+        const row = document.createElement("tr");
+        [item.article, item.name || "", item.supplier || item.status, item.price ?? "", item.previous ?? ""].forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = String(value);
+          row.appendChild(cell);
+        });
+        table.appendChild(row);
+        if (item.price !== undefined) next[item.article] = item.price;
+      });
+      localStorage.setItem("olivia-commerce-prices", JSON.stringify(next));
+      document.getElementById("status").textContent = "Позиций: " + offers.length;
+    };
+  </script>
+</body>
+</html>
