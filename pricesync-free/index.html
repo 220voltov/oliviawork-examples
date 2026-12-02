@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>PriceSync</title>
+  <link rel="stylesheet" href="olivia.css">
+</head>
+<body data-limit="50">
+  <header><strong>OliviaTools</strong><span>PriceSync</span></header>
+  <main>
+  <h1>PriceSync</h1>
+  <p>Два прайса сравниваются на этом компьютере. Столбцы каждого файла выбираются отдельно. Файлы никуда не отправляются.</p>
+  <div class="zones">
+    <div class="zone" id="drop-left">Было<input id="file-left" type="file" accept=".csv,.xlsx,text/csv"></div>
+    <div class="zone" id="drop-right">Стало<input id="file-right" type="file" accept=".csv,.xlsx,text/csv"></div>
+  </div>
+  <p id="files"></p>
+  <p>Было
+    <label>Артикул <select id="left-article"></select></label>
+    <label>Цена <select id="left-price"></select></label>
+    <label>Остаток <select id="left-stock"></select></label>
+    <label>Название <select id="left-name"></select></label>
+  </p>
+  <p>Стало
+    <label>Артикул <select id="right-article"></select></label>
+    <label>Цена <select id="right-price"></select></label>
+    <label>Остаток <select id="right-stock"></select></label>
+    <label>Название <select id="right-name"></select></label>
+  </p>
+  <p>
+    <button id="run" type="button">Сравнить</button>
+    <button id="xlsx" type="button">Скачать Excel</button>
+    <button id="csv" type="button">Скачать CSV</button>
+    <button id="again" type="button">Ещё раз</button>
+    <select id="filter">
+      <option value="all">все изменения</option>
+      <option value="changed">только цена и остаток</option>
+      <option value="added">только новые</option>
+      <option value="removed">только пропавшие</option>
+      <option value="bad">только ошибки</option>
+    </select>
+  </p>
+  <p id="summary"></p>
+  <div id="result"></div>
+  <p class="note">Чтение Excel: SheetJS Community Edition 0.20.3, Apache License 2.0. Текст лицензии лежит в папке vendor. Знак SheetJS нам не принадлежит.</p>
+  </main>
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="compare.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

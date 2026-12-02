@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<offers>
+  <offer>
+    <sku>A-100</sku>
+    <name>Бумага А4</name>
+    <price>320</price>
+  </offer>
+  <offer>
+    <sku>A-200</sku>
+    <name>Ручка синяя</name>
+    <price>55</price>
+  </offer>
+  <offer>
+    <sku>A-300</sku>
+    <name>Степлер</name>
+    <price>410</price>
+  </offer>
+</offers>
